@@ -1,3 +1,11 @@
+## Changes in v1.40.0
+
+**Merged Pull Requests:**
+- chore(deps): Bump the npm-minor-patch group in /lighthouse-front with 16 updates (#269)
+
+**Commits:**
+
+
 ## Changes in v1.39.0
 
 **Merged Pull Requests:**
