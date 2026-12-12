@@ -1,3 +1,11 @@
+## Changes in v1.41.0
+
+**Merged Pull Requests:**
+- Bump Serilog.Sinks.File from 7.0.0 to 8.0.0 (#272)
+
+**Commits:**
+
+
 ## Changes in v1.40.0
 
 **Merged Pull Requests:**
