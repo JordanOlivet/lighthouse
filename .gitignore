@@ -47,6 +47,7 @@ lighthouse-back/lighthouse-back/obj
 !build-check.ps1
 !run.sh
 !run.ps1
+!.claude/skills/*/scripts/*.sh
 *.user
 .orca
 **/.claude/autoharness/
