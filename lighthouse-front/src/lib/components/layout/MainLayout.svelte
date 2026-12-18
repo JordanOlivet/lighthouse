@@ -96,7 +96,7 @@
     <Header onToggleSidebar={toggleSidebar} {isSidebarOpen} />
 
     <div class="flex min-w-0 flex-1 overflow-hidden">
-      <main class="flex-1 overflow-y-auto p-8 lg:p-10 bg-gray-50 dark:bg-gray-900">
+      <main class="flex-1 overflow-y-auto p-4 sm:p-8 lg:p-10 bg-gray-50 dark:bg-gray-900">
         <div class="mx-auto relative">
           <ActionLogFab />
           <ComposeHealthBanner />

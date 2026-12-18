@@ -2,12 +2,16 @@
   import { ClipboardList } from 'lucide-svelte';
   import { togglePanel, runningCount, unseenFailureCount, actionLogState } from '$lib/stores/actionLog.svelte';
   import { t } from '$lib/i18n';
+
+  // inHeader: below lg the button lives in the app header; floated in the content it narrowed
+  // the page and, being sticky, covered buttons while scrolling.
+  let { inHeader = false }: { inHeader?: boolean } = $props();
 </script>
 
-<div class="float-right sticky top-1.5 z-40 ml-4 mb-0">
+<div class={inHeader ? 'lg:hidden' : 'hidden lg:block float-right sticky top-1.5 z-40 ml-4 mb-0'}>
   <button
     onclick={togglePanel}
-    class="relative p-3 rounded-full shadow-lg transition-all duration-200 hover:scale-110 hover:shadow-xl cursor-pointer
+    class="relative {inHeader ? 'p-2' : 'p-3'} rounded-full shadow-lg transition-all duration-200 hover:scale-110 hover:shadow-xl cursor-pointer
       {actionLogState.isOpen
         ? 'bg-blue-500 text-white shadow-blue-200 dark:shadow-blue-900/50'
         : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'}"

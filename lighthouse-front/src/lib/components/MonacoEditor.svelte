@@ -42,6 +42,9 @@
       },
     });
 
+    // Phones: smaller font and a slim gutter so code keeps most of the narrow width.
+    const compact = window.matchMedia('(max-width: 639px)').matches;
+
     editor = monaco.editor.create(container, {
       value,
       language,
@@ -51,10 +54,14 @@
       lineNumbers: 'on',
       scrollBeyondLastLine: false,
       automaticLayout: true,
-      fontSize: 14,
+      fontSize: compact ? 13 : 14,
+      lineNumbersMinChars: compact ? 2 : 5,
+      lineDecorationsWidth: compact ? 4 : 10,
+      folding: !compact,
       fontFamily: 'JetBrains Mono, Fira Code, Consolas, monospace',
       tabSize: 2,
       wordWrap: 'on',
+      wrappingIndent: 'indent',
     });
 
     editor.onDidChangeModelContent(() => {
@@ -92,4 +99,4 @@
   });
 </script>
 
-<div bind:this={container} class="min-h-[400px] border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden {className}"></div>
+<div bind:this={container} class="min-h-40 sm:min-h-[400px] border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden {className}"></div>
