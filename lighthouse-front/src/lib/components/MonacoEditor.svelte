@@ -58,7 +58,6 @@
       lineNumbersMinChars: compact ? 2 : 5,
       lineDecorationsWidth: compact ? 4 : 10,
       folding: !compact,
-      glyphMargin: !compact,
       fontFamily: 'JetBrains Mono, Fira Code, Consolas, monospace',
       tabSize: 2,
       wordWrap: 'on',

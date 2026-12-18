@@ -200,7 +200,7 @@
 				>
 					<ArrowLeft class="w-5 h-5" />
 				</a>
-				<div>
+				<div class="min-w-0">
 					<h1 class="text-2xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-1 sm:mb-3 break-words">
 						{projectName}
 					</h1>
@@ -243,7 +243,7 @@
 			>
 					<div class="flex flex-wrap items-center justify-between gap-3">
 					<div class="flex items-center gap-4 min-w-0 flex-1 basis-64">
-						<h3 class="text-lg font-semibold text-gray-900 dark:text-white flex-shrink-0">
+						<h3 class="text-lg font-semibold text-gray-900 dark:text-white truncate" title={project.name}>
 							{project.name}
 						</h3>
 						<StateBadge status={project.state} />

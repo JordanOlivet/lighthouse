@@ -214,7 +214,7 @@
 			>
 				<ArrowLeft class="w-5 h-5 text-gray-900 dark:text-white" />
 			</a>
-			<div>
+			<div class="min-w-0">
 				<h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
 					{$t('compose.editFile')}
 				</h1>
