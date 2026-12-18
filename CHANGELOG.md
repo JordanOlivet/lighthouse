@@ -1,3 +1,11 @@
+## Changes in v1.41.1
+
+**Merged Pull Requests:**
+- fix(front): mobile layout of compose project page and file editor (#276)
+
+**Commits:**
+
+
 ## Changes in v1.41.0
 
 **Merged Pull Requests:**
