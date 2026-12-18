@@ -199,12 +199,14 @@
 	const activeState = $derived(stateFor(activeTab));
 </script>
 
-<!-- Bounded to the viewport (minus app header + main padding) so the editor fills the
-     remaining space instead of overflowing it by a few pixels. -->
-<div class="flex flex-col gap-6 h-[calc(100dvh-9.5rem)]">
+<!-- Bounded to the viewport (minus app header + main padding, which shrinks below lg/sm) so the
+     editor fills the remaining space instead of overflowing it by a few pixels. -->
+<div
+	class="flex flex-col gap-4 sm:gap-6 h-[calc(100dvh-6.5rem)] sm:h-[calc(100dvh-8.5rem)] lg:h-[calc(100dvh-9.5rem)]"
+>
 	<!-- Header -->
-	<div class="flex items-center justify-between shrink-0">
-		<div class="flex items-center gap-4">
+	<div class="flex items-center justify-between gap-3 shrink-0">
+		<div class="flex items-center gap-2 sm:gap-4 min-w-0">
 			<a
 				href={`/compose/projects/${encodeURIComponent(projectName)}`}
 				class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
@@ -213,17 +215,20 @@
 				<ArrowLeft class="w-5 h-5 text-gray-900 dark:text-white" />
 			</a>
 			<div>
-				<h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+				<h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
 					{$t('compose.editFile')}
 				</h1>
-				<p class="text-sm text-gray-500 dark:text-gray-400 font-mono">{projectName}</p>
+				<p class="text-sm text-gray-500 dark:text-gray-400 font-mono truncate">{projectName}</p>
 			</div>
 		</div>
-		<div class="flex items-center gap-3">
+		<div class="flex items-center gap-3 shrink-0">
 			{#if isDirty}
-				<span class="flex items-center gap-2 text-sm text-yellow-600 dark:text-yellow-400">
+				<span
+					class="flex items-center gap-2 text-sm text-yellow-600 dark:text-yellow-400"
+					title={$t('compose.unsavedChanges')}
+				>
 					<AlertCircle class="w-4 h-4" />
-					{$t('compose.unsavedChanges')}
+					<span class="hidden sm:inline">{$t('compose.unsavedChanges')}</span>
 				</span>
 			{/if}
 			<Button onclick={() => saveMutation.mutate()} disabled={!isDirty || saveMutation.isPending}>
@@ -245,10 +250,10 @@
 	{:else}
 		<div class="flex flex-col flex-1 min-h-0 gap-4">
 		<!-- Tabs -->
-		<div class="flex items-center gap-1 border-b border-gray-200 dark:border-gray-700 shrink-0">
+		<div class="flex items-center gap-1 border-b border-gray-200 dark:border-gray-700 shrink-0 overflow-x-auto">
 			<button
 				onclick={() => (activeTab = 'compose')}
-				class="flex items-center gap-2 px-4 py-2 text-sm font-medium border-b-2 transition-colors cursor-pointer {activeTab ===
+				class="flex items-center gap-2 whitespace-nowrap px-3 sm:px-4 py-2 text-sm font-medium border-b-2 transition-colors cursor-pointer {activeTab ===
 				'compose'
 					? 'border-blue-600 text-blue-600 dark:text-blue-400'
 					: 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}"
@@ -259,7 +264,7 @@
 			</button>
 			<button
 				onclick={() => (activeTab = 'env')}
-				class="flex items-center gap-2 px-4 py-2 text-sm font-medium border-b-2 transition-colors cursor-pointer {activeTab ===
+				class="flex items-center gap-2 whitespace-nowrap px-3 sm:px-4 py-2 text-sm font-medium border-b-2 transition-colors cursor-pointer {activeTab ===
 				'env'
 					? 'border-blue-600 text-blue-600 dark:text-blue-400'
 					: 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}"
@@ -275,7 +280,7 @@
 
 		<!-- Editor Info Bar -->
 		<div
-			class="flex items-center justify-between px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-t-lg text-sm shrink-0"
+			class="hidden sm:flex items-center justify-between px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-t-lg text-sm shrink-0"
 		>
 			<div class="flex items-center gap-4 text-gray-600 dark:text-gray-400">
 				<span>{activeTab === 'compose' ? $t('compose.yaml') : '.env'}</span>

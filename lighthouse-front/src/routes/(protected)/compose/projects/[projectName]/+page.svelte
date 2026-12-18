@@ -191,8 +191,8 @@
 <div class="space-y-8">
 	<!-- Page Header -->
 	<div class="mb-8">
-		<div class="flex items-center justify-between">
-			<div class="flex items-center gap-4">
+		<div class="flex items-center justify-between gap-4">
+			<div class="flex items-center gap-4 min-w-0">
 				<a
 					href="/compose/projects"
 					class="p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
@@ -201,19 +201,19 @@
 					<ArrowLeft class="w-5 h-5" />
 				</a>
 				<div>
-					<h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-3">
+					<h1 class="text-2xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-1 sm:mb-3 break-words">
 						{projectName}
 					</h1>
-					<p class="text-lg text-gray-600 dark:text-gray-400">{$t('compose.projectDetails')}</p>
+					<p class="text-sm sm:text-lg text-gray-600 dark:text-gray-400">{$t('compose.projectDetails')}</p>
 				</div>
 			</div>
 			<button
 				onclick={() => projectQuery.refetch()}
-				class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+				class="flex shrink-0 items-center gap-2 px-3 sm:px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
 				title={$t('common.refresh')}
 			>
 				<RefreshCw class="w-4 h-4" />
-				{$t('common.refresh')}
+				<span class="hidden sm:inline">{$t('common.refresh')}</span>
 			</button>
 		</div>
 	</div>
@@ -239,10 +239,10 @@
 		>
 			<!-- Project Header -->
 			<div
-				class="bg-white dark:bg-gray-800 px-6 py-4 rounded-t-2xl border-b border-gray-200 dark:border-gray-700"
+				class="bg-white dark:bg-gray-800 px-4 sm:px-6 py-4 rounded-t-2xl border-b border-gray-200 dark:border-gray-700"
 			>
-					<div class="flex items-center justify-between">
-					<div class="flex items-center gap-4 min-w-0 flex-1">
+					<div class="flex flex-wrap items-center justify-between gap-3">
+					<div class="flex items-center gap-4 min-w-0 flex-1 basis-64">
 						<h3 class="text-lg font-semibold text-gray-900 dark:text-white flex-shrink-0">
 							{project.name}
 						</h3>
@@ -361,44 +361,44 @@
 					{$t('compose.noServices')}
 				</div>
 			{:else}
-				<div class="overflow-x-auto">
+				<div class="overflow-x-auto rounded-b-2xl">
 					<table class="w-full">
 						<thead
 							class="bg-white/50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-700"
 						>
 							<tr>
 								<th
-									class="px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
+									class="px-4 sm:px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
 								>
 									{$t('containers.name')}
 								</th>
 								<th
-									class="px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
+									class="px-4 sm:px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
 								>
 									{$t('containers.image')}
 								</th>
 								<th
-									class="px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
+									class="px-4 sm:px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
 								>
 									{$t('containers.ipAddress')}
 								</th>
 								<th
-									class="px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
+									class="px-4 sm:px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
 								>
 									{$t('containers.ports')}
 								</th>
 								<th
-									class="px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
+									class="px-4 sm:px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
 								>
 									{$t('containers.state')}
 								</th>
 								<th
-									class="px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
+									class="px-4 sm:px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
 								>
 									{$t('containers.status')}
 								</th>
 								<th
-									class="px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
+									class="max-lg:sticky max-lg:right-0 max-lg:bg-white max-lg:dark:bg-gray-800 px-4 sm:px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
 								>
 									{$t('users.actions')}
 								</th>
@@ -408,7 +408,7 @@
 						<tbody class="divide-y divide-gray-100 dark:divide-gray-700">
 							{#each project.services as service (service.id)}
 								<tr class="hover:bg-white dark:hover:bg-gray-800 transition-all">
-									<td class="px-8 py-5 whitespace-nowrap">
+									<td class="px-4 sm:px-8 py-5 whitespace-nowrap">
 										<button
 											class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline focus:outline-none cursor-pointer"
 											onclick={() => goto(`/containers/${service.id}`)}
@@ -420,17 +420,17 @@
 											{service.id}
 										</div>
 									</td>
-									<td class="px-8 py-5">
+									<td class="px-4 sm:px-8 py-5">
 										<div class="text-sm text-gray-900 dark:text-gray-300">
 											{service.image}
 										</div>
 									</td>
-									<td class="px-8 py-5">
+									<td class="px-4 sm:px-8 py-5">
 										<div class="text-sm text-gray-500 dark:text-gray-400 font-mono">
 											{service.ipAddress || '-'}
 										</div>
 									</td>
-									<td class="px-8 py-5">
+									<td class="px-4 sm:px-8 py-5">
 										<div class="text-sm text-gray-500 dark:text-gray-400 font-mono">
 											{#if service.ports && service.ports.length > 0}
 												{#each service.ports as port}
@@ -441,7 +441,7 @@
 											{/if}
 										</div>
 									</td>
-									<td class="px-8 py-5 whitespace-nowrap">
+									<td class="px-4 sm:px-8 py-5 whitespace-nowrap">
 										{#if service.isOneShot}
 											<OneShotBadge
 												status={service.oneShotStatus}
@@ -452,12 +452,12 @@
 											<StateBadge status={service.state} size="sm" />
 										{/if}
 									</td>
-									<td class="px-8 py-5">
+									<td class="px-4 sm:px-8 py-5">
 										<div class="text-sm text-gray-500 dark:text-gray-400">
 											{service.status}
 										</div>
 									</td>
-									<td class="px-8 py-5 whitespace-nowrap text-sm">
+									<td class="max-lg:sticky max-lg:right-0 max-lg:bg-gray-50 max-lg:dark:bg-gray-900 px-4 sm:px-8 py-5 whitespace-nowrap text-sm">
 										<div class="flex items-center gap-3">
 											{#if service.isOneShot}
 												{#if service.oneShotStatus !== 'Running' && service.serviceName && project.availableActions?.up}

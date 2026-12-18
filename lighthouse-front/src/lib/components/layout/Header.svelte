@@ -4,6 +4,7 @@
   import { isAdmin } from '$lib/stores/auth.svelte';
   import { hasUpdate, updateCount } from '$lib/stores/update.svelte';
   import UserMenu from './UserMenu.svelte';
+  import ActionLogFab from './ActionLogFab.svelte';
   import { t } from '$lib/i18n';
 
   interface Props {
@@ -19,7 +20,7 @@
 </script>
 
 <header class="bg-white dark:bg-gray-800 shadow-md border-b border-gray-200 dark:border-gray-700 transition-all backdrop-blur-sm bg-opacity-95 relative z-[100]">
-  <div class="flex items-center justify-between h-16 px-6">
+  <div class="flex items-center justify-between h-16 px-4 sm:px-6">
     <div class="flex items-center gap-4">
       <button
         onclick={onToggleSidebar}
@@ -56,6 +57,7 @@
         </button>
       {/if}
 
+      <ActionLogFab inHeader />
       <UserMenu />
     </div>
   </div>
