@@ -243,7 +243,7 @@
 			>
 					<div class="flex flex-wrap items-center justify-between gap-3">
 					<div class="flex items-center gap-4 min-w-0 flex-1 basis-64">
-						<h3 class="text-lg font-semibold text-gray-900 dark:text-white truncate" title={project.name}>
+						<h3 class="text-lg font-semibold text-gray-900 dark:text-white truncate sm:shrink-0" title={project.name}>
 							{project.name}
 						</h3>
 						<StateBadge status={project.state} />
@@ -398,7 +398,7 @@
 									{$t('containers.status')}
 								</th>
 								<th
-									class="sticky right-0 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 px-4 sm:px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
+									class="sticky right-0 bg-white dark:bg-gray-800 shadow-[inset_1px_0_0_0_var(--color-gray-200)] dark:shadow-[inset_1px_0_0_0_var(--color-gray-700)] px-4 sm:px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
 								>
 									{$t('users.actions')}
 								</th>
@@ -457,7 +457,7 @@
 											{service.status}
 										</div>
 									</td>
-									<td class="sticky right-0 bg-gray-50 dark:bg-gray-900 group-hover:bg-white dark:group-hover:bg-gray-800 transition-all border-l border-gray-200 dark:border-gray-700 px-4 sm:px-8 py-5 whitespace-nowrap text-sm">
+									<td class="sticky right-0 bg-gray-50 dark:bg-gray-900 group-hover:bg-white dark:group-hover:bg-gray-800 transition-all shadow-[inset_1px_0_0_0_var(--color-gray-200)] dark:shadow-[inset_1px_0_0_0_var(--color-gray-700)] px-4 sm:px-8 py-5 whitespace-nowrap text-sm">
 										<div class="flex items-center gap-3">
 											{#if service.isOneShot}
 												{#if service.oneShotStatus !== 'Running' && service.serviceName && project.availableActions?.up}
