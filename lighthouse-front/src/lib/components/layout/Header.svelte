@@ -18,7 +18,7 @@
   }
 </script>
 
-<header class="bg-white dark:bg-gray-800 shadow-md border-b border-gray-200 dark:border-gray-700 transition-all backdrop-blur-sm bg-opacity-95 relative z-[100]">
+<header class="bg-white dark:bg-gray-800 shadow-md border-b border-gray-200 dark:border-gray-700 transition-all backdrop-blur-sm bg-opacity-95 relative z-[45]">
   <div class="flex items-center justify-between h-16 px-6">
     <div class="flex items-center gap-4">
       <button

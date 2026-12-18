@@ -149,7 +149,7 @@
 </script>
 
 {#if isLoading}
-	<div class="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
+	<div class="min-h-dvh flex items-center justify-center bg-gray-100 dark:bg-gray-900">
 		<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
 	</div>
 {:else}

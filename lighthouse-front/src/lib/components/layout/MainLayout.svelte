@@ -75,7 +75,7 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<div class="flex h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
+<div class="flex h-dvh bg-gray-100 dark:bg-gray-900 transition-colors">
   <Sidebar
     isOpen={isSidebarOpen}
     docked={isDesktop.current}
