@@ -19,3 +19,5 @@ Pitfalls:
 - Windows bash has no `python3`. Parse JSON in pipelines with `py -3 -c`.
 - A targeted `docker compose up` of a one-shot does not restart its `restart: true` dependents. Confirm restarts by comparing `docker inspect <container> --format '{{.State.StartedAt}}'` before and after the action.
 - `git diff` CRLF warnings are line-ending noise, not content changes. Ignore them.
+- Loading a project skill bumps `use` in its `.sidecar.json` in the main checkout: an uncommitted change. Keep it out of commits and stage named paths only.
+- The live probe of step 3 does not cover a frontend-only layout change. Verify it by DOM measurement at phone and desktop widths, as in `lighthouse-front-responsive-layout`.
