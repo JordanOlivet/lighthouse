@@ -398,7 +398,7 @@
 									{$t('containers.status')}
 								</th>
 								<th
-									class="max-lg:sticky max-lg:right-0 max-lg:bg-white max-lg:dark:bg-gray-800 px-4 sm:px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
+									class="sticky right-0 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 px-4 sm:px-8 py-5 text-left text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider"
 								>
 									{$t('users.actions')}
 								</th>
@@ -407,7 +407,7 @@
 
 						<tbody class="divide-y divide-gray-100 dark:divide-gray-700">
 							{#each project.services as service (service.id)}
-								<tr class="hover:bg-white dark:hover:bg-gray-800 transition-all">
+								<tr class="group hover:bg-white dark:hover:bg-gray-800 transition-all">
 									<td class="px-4 sm:px-8 py-5 whitespace-nowrap">
 										<button
 											class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline focus:outline-none cursor-pointer"
@@ -457,7 +457,7 @@
 											{service.status}
 										</div>
 									</td>
-									<td class="max-lg:sticky max-lg:right-0 max-lg:bg-gray-50 max-lg:dark:bg-gray-900 px-4 sm:px-8 py-5 whitespace-nowrap text-sm">
+									<td class="sticky right-0 bg-gray-50 dark:bg-gray-900 group-hover:bg-white dark:group-hover:bg-gray-800 transition-all border-l border-gray-200 dark:border-gray-700 px-4 sm:px-8 py-5 whitespace-nowrap text-sm">
 										<div class="flex items-center gap-3">
 											{#if service.isOneShot}
 												{#if service.oneShotStatus !== 'Running' && service.serviceName && project.availableActions?.up}

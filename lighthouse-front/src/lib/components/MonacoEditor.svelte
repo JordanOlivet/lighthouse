@@ -99,4 +99,4 @@
   });
 </script>
 
-<div bind:this={container} class="min-h-[240px] sm:min-h-[400px] border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden {className}"></div>
+<div bind:this={container} class="min-h-40 sm:min-h-[400px] border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden {className}"></div>
