@@ -51,7 +51,7 @@
 	}
 </script>
 
-<div class="min-h-screen flex items-center justify-center bg-linear-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-800">
+<div class="min-h-dvh flex items-center justify-center bg-linear-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-800">
 	<Card class="max-w-md w-full mx-4 shadow-xl">
 		<CardHeader class="text-center pb-2">
 			<div class="mx-auto w-16 h-16 bg-linear-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg mb-4">

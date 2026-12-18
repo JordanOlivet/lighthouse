@@ -30,7 +30,7 @@
   });
 </script>
 
-<div class="min-h-screen flex flex-col items-center justify-center gap-3 bg-linear-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-800 text-sm text-gray-600 dark:text-gray-400">
+<div class="min-h-dvh flex flex-col items-center justify-center gap-3 bg-linear-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-800 text-sm text-gray-600 dark:text-gray-400">
   <span class="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></span>
   {$t('auth.oidc.completing')}
 </div>

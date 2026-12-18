@@ -380,9 +380,6 @@ if (app.Environment.IsDevelopment())
     //app.UseSwaggerUI();
 }
 
-// Add Error Handling Middleware first
-app.UseMiddleware<ErrorHandlingMiddleware>();
-
 // Configure Serilog request logging to exclude stats endpoints (to prevent log flooding)
 app.UseSerilogRequestLogging(options =>
 {
@@ -417,6 +414,10 @@ app.UseSerilogRequestLogging(options =>
         }
     };
 });
+
+// Error handling inside request logging, so the request log records the mapped status (404, 403...)
+// instead of a 500 with the stack trace of an expected domain exception.
+app.UseMiddleware<ErrorHandlingMiddleware>();
 
 app.UseCors();
 
