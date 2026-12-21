@@ -57,7 +57,7 @@
     <PackageReference Include="Serilog.Sinks.Console" Version="6.1.2" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" />
-    <PackageReference Include="YamlDotNet" Version="18.1.1" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
 </Project>
